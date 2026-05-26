@@ -1,0 +1,15 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Deposits: anyone logged-in can create; only owner can read their own
+    match /deposits/{depositId} {
+      allow read, write: if true; // Admin reads all; tighten in production
+    }
+
+    // Balances: users read their own; write only via admin SDK or trusted logic
+    match /balances/{userId} {
+      allow read, write: if true; // Tighten in production with auth check
+    }
+  }
+}
